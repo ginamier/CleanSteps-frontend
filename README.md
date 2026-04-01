@@ -1,16 +1,35 @@
-# React + Vite
+Clean Steps - Sistema de Gestión de Órdenes 👟🧼
+¡Bienvenido al repositorio oficial de Clean Steps! Esta es una aplicación web diseñada específicamente para optimizar el flujo de trabajo en nuestra lavandería de calzado.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+El objetivo principal es permitir que los empleados generen notas de servicio digitales al momento de recibir los tenis y tengan toda la información centralizada para una entrega rápida y eficiente.
 
-Currently, two official plugins are available:
+🚀 Propósito del Proyecto
+Este sistema elimina la necesidad de notas de papel, permitiendo un registro preciso de cada par de tenis que entra al local. Ayuda a:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Recepción: Registrar datos del cliente, marca del calzado, estado y servicios requeridos.
 
-## React Compiler
+Seguimiento: Consultar el estado del clima para planear entregas (especialmente para gamuza).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Entrega: Localizar rápidamente los folios y saldos pendientes de cada cliente.
 
-## Expanding the ESLint configuration
+✨ Características Principales
+Generador de Notas: Modal interactivo con validación de campos para crear órdenes detalladas.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Interfaz Responsiva: Totalmente optimizada para tablets y móviles (desde 320px), facilitando su uso en el mostrador.
+
+Integración de Clima: Consulta en tiempo real de las condiciones climáticas vía OpenWeather API para anticipar tiempos de secado.
+
+Buscador Inteligente: Filtro rápido por nombre de cliente o número de orden.
+
+Accesibilidad: Navegación completa por teclado y soporte para lectores de pantalla.
+
+🛠️ Tecnologías Utilizadas
+React: Biblioteca principal para la interfaz de usuario.
+
+React Router: Gestión de navegación entre la página principal y la lista de órdenes.
+
+CSS3: Diseño personalizado con enfoque en Glassmorphism y diseño responsivo.
+
+OpenWeather API: Para datos meteorológicos en tiempo real.
+
+React Icons: Iconografía vectorial (SVG) para una interfaz limpia.

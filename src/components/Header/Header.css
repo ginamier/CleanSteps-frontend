@@ -1,0 +1,103 @@
+@property --a {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.header {
+  width:100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  
+  background: transparent; 
+}
+
+.header__container{
+ width: 100%;
+ max-width: 1200px;
+ display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin:auto;
+
+}
+
+.header__search {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.4); 
+  padding: 10px 20px;
+  border-radius: 15px;
+  width: 300px;
+  
+  
+
+  border: solid 2px #0000; 
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)) padding-box, 
+    conic-gradient(from var(--a), #f8e71c, #e92a2a, #44a0b3, #f8e71c) border-box;
+  
+  filter: drop-shadow(0 0 5px rgba(16, 52, 255, 0.3));
+  
+  animation: rotateAngle 4s linear infinite;
+  transition: all 0.3s ease;
+
+}
+
+
+.header__search-input {
+  background: transparent;
+  border: none;
+  margin-left: 10px;
+  width: 100%;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+}
+
+.header__welcome h1 {
+  font-size: 25px;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.header__welcome p {
+ 
+  font-size: 15px;
+  margin: 0;
+  color: #666;
+}
+
+.header__time{
+  font-size: 25px;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+.header__logo-image{
+    height: 100px;
+    padding-top: 30px;
+    
+
+}
+@keyframes rotateAngle {
+  to { --a: 1turn; }
+}
+
+@media (max-width: 480px) {
+  .header__container {
+    flex-direction: column; 
+    gap: 15px;
+    padding: 10px;
+  }
+
+  .header__welcome h1 {
+    font-size: 20px; 
+  }
+
+  .header__search {
+    width: 100%;
+  }
+}

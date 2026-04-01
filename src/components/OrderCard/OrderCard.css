@@ -1,0 +1,42 @@
+.order-card{
+    background: gainsboro;
+    border-radius: 20px;
+    width: 180px;
+    height: 180px;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    overflow:hidden;
+    padding: 10px;
+
+    margin: 4px 4px;
+
+}
+
+.order-card p{
+    margin:0;
+    padding: 5px 0;
+    text-align: center;
+    
+}
+
+.order-card__status-btn {
+ background: rgb(224, 255, 153); 
+  border: 1px solid rgba(224, 255, 153, 0.3);
+  cursor: pointer;
+  
+  
+  
+  padding: 4px 12px;
+  margin-top: 5px;
+  border-radius: 20px;
+  font-family: 'Lexend', sans-serif;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+.order-card__status-btn:hover {
+  transform: scale(1.20); 
+  
+}
