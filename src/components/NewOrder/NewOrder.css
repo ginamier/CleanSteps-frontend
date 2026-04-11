@@ -4,6 +4,13 @@
 
 .new-order__card {
 
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  perspective: 1000;
+
   --mi-efecto-cristal: blur(15px) saturate(150%);
   width: 300px;
   height: 300px;
