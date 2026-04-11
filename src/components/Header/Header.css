@@ -86,6 +86,43 @@
   to { --a: 1turn; }
 }
 
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__username {
+  font-family: 'Lexend', sans-serif;
+  font-weight: 500;
+  color: #333;
+  padding-right: 10px;
+}
+
+.header__logout-button {
+  background: none;
+  border: 1px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.3s;
+  
+}
+
+.header__logout-button:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+.header__link{
+  font-family: 'Lexend', sans-serif;
+  font-weight: 500;
+  color: #333;
+  padding-right: 10px;
+  text-decoration: none;
+}
+
 @media (max-width: 480px) {
   .header__container {
     flex-direction: column; 
@@ -101,3 +138,4 @@
     width: 100%;
   }
 }
+

@@ -3,8 +3,9 @@ import { FiSearch, FiBell } from 'react-icons/fi'; // Necesitarás react-icons
 import './Header.css';
 import logo from "../../images/logoblancoynegroHORIZONTAL.png"
 import { useNavigate } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
-function Header({onSearchChange, searchValue}) {
+function Header({onSearchChange, searchValue, isLoggedIn, userData, onLogout}) {
 const navigate= useNavigate();
 
   const handleSubmit = (e) => {
@@ -21,7 +22,7 @@ const navigate= useNavigate();
 
       <div className='header__container'>
       <div className="header__welcome">
-        <h1>Hola 👋</h1>
+        <h1>Hola, {userData.name}!👋</h1>
         <p>¡Qué gusto verte de nuevo!</p>
       </div>
 
@@ -37,6 +38,22 @@ const navigate= useNavigate();
         />
         <input type="submit" style={{ display: 'none' }} />
       </form>
+
+      <nav className="header__nav">
+        {isLoggedIn ? (
+          <div className="header__user-container">
+            <button onClick={onLogout} className="header__logout-button">
+              Cerrar Sesión
+            </button>
+          </div>
+        ) : (
+        
+          <div className="header__auth-container">
+            <Link to="/signup" className="header__link">Regístrate</Link>
+            <Link to="/signin" className="header__link">Inicia Sesión</Link>
+          </div>
+        )}
+      </nav>
 
      <img src={logo} alt="Logo Clean Steps" className="header__logo-image" />
 </div>
