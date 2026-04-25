@@ -1,0 +1,58 @@
+.section-hero {
+  width: 100%;
+  background-color: gainsboro;
+  display: flex;
+  justify-content: center;
+  scroll-margin-top: 120px;
+}
+
+.section-hero__elements {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 500px;
+  padding-left: max(80px, calc(50% - 700px));
+  padding-right: max(20px, calc(50% - 700px));
+  display: flex;
+  flex-direction: row;
+  padding-top: 30px;
+  margin: 0 auto;
+  background-origin: border-box;
+  background: url(../../../../images/background.png) no-repeat;
+  background-position: 50% -28px;
+}
+
+.section-hero__cards {
+  display: flex;
+  flex-direction: rows;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 25px;
+}
+
+@media (min-width: 768px) {
+  .section-hero__elements {
+    flex-direction: row;
+    padding: 60px 80px;
+  }
+}
+
+@media (max-width: 750px) {
+  .section-hero__elements {
+    min-height: 400px;
+    background-position: center top;
+  }
+
+  .section-hero__cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 320px) {
+  .section-hero__elements {
+    padding: 20px 10px;
+  }
+}

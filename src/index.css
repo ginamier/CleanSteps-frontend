@@ -1,12 +1,13 @@
-
 body {
   background-color: whitesmoke;
   margin: 0;
-  font-family: 'Lexend', sans-serif;
+  font-family: "Lexend", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-button, input, textarea {
-  font-family: 'Lexend', sans-serif;
+button,
+input,
+textarea {
+  font-family: "Lexend", sans-serif;
 }
