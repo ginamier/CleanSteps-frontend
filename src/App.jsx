@@ -1,121 +1,172 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import "./App.css";
+import Header from "./components/layout/Header/Header.jsx";
+import Footer from "./components/layout/Footer/Footer.jsx";
+import ModalWithForm from "./features/orders/components/ModalWithForm/ModalWithForm.jsx";
+import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import Preloader from "./components/ui/Preloader/Preloader.jsx";
+import Login from "./features/auth/components/Login/Login.jsx";
+import Signup from "./features/auth/components/Signup/Signup.jsx";
+import ProtectedRoute from "./features/auth/components/ProtectedRoute.jsx";
+import OrderDetailModal from "./features/orders/components/OrderDetailModal/OrderDetailModal.jsx";
+import { useWeather } from "./hooks/useWeather.js";
+import HomePage from "./pages/HomePage/HomePage.jsx";
+import OrdersPage from "./pages/OrdersPage/OrdersPage.jsx";
+import HistoryPage from "./pages/HistoryPage/HistoryPage.jsx";
+import { useAuth } from "./features/auth/hooks/useAuth.js";
+import { useOrders } from "./features/orders/hooks/useOrders.js";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [modalOpen, setModalOpen] = useState(false);
+  const [apiError, setApiError] = useState("");
+  const [selectedOrder, setSelectedOrder] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const { weatherData, isWeatherLoading } = useWeather(setApiError);
+  const {
+    authError,
+    currentUser,
+    isLoggedIn,
+    isTokenCheckDone,
+    handleRegistration,
+    handleLogin,
+    handleLogout,
+  } = useAuth();
+  const { orders, handleStatusChange, handleCreateOrder } = useOrders(
+    isLoggedIn,
+    setApiError,
+  );
+
+  const handleOrderClick = (order) => {
+    setSelectedOrder(order);
+  };
+
+  const handleCreateOrderSubmit = (orderData) => {
+    return handleCreateOrder(orderData, currentUser)
+      .then(() => {
+        closeAllModals();
+      })
+      .catch((err) => {
+        setApiError("Error al crear la orden");
+        throw err;
+      });
+  };
+
+  const handleStatusUpdateSubmit = (orderId, newStatus, secondPayment) => {
+    handleStatusChange(orderId, newStatus, secondPayment)
+      .then(() => {
+        closeAllModals();
+      })
+      .catch(() => {
+        setApiError("Error al actualizar el estado");
+      });
+  };
+
+  const closeAllModals = () => {
+    setModalOpen(false);
+    setSelectedOrder(null);
+  };
+
+  const currentDate = new Date().toISOString().split("T")[0];
+
+  const todaysOrders = orders.filter((order) => {
+    return order.deliveryDate === currentDate && order.status !== "entregado";
+  });
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div className="page">
+      <Header
+        onSearchChange={setSearchQuery}
+        searchValue={searchQuery}
+        isLoggedIn={isLoggedIn}
+        userData={currentUser}
+        onLogout={handleLogout}
+      />
+
+      {(apiError || authError) && (
+        <p
+          className="api-error-message"
+          style={{ color: "red", textAlign: "center" }}
         >
-          Count is {count}
-        </button>
-      </section>
+          {apiError || authError}
+        </p>
+      )}
 
-      <div className="ticks"></div>
+      <main>
+        {!isTokenCheckDone || isWeatherLoading ? (
+          <Preloader />
+        ) : (
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <HomePage
+                    weatherData={weatherData}
+                    onOpen={() => setModalOpen(true)}
+                    todaysOrders={todaysOrders}
+                    onOrderClick={handleOrderClick}
+                  />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/signup"
+              element={<Signup handleRegistration={handleRegistration} />}
+            />
+            <Route
+              path="/signin"
+              element={<Login handleLogin={handleLogin} />}
+            />
+            <Route
+              path="/orders"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <OrdersPage
+                    orders={orders}
+                    searchQuery={searchQuery}
+                    onOrderClick={handleOrderClick}
+                    currentDate={currentDate}
+                  />
+                </ProtectedRoute>
+              }
+            />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            <Route
+              path="/history"
+              element={
+                <ProtectedRoute isLoggedIn={isLoggedIn}>
+                  <HistoryPage
+                    orders={orders}
+                    searchQuery={searchQuery}
+                    onOrderClick={handleOrderClick}
+                  />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        )}
+      </main>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <Footer />
+
+      {modalOpen && (
+        <ModalWithForm
+          isOpen={modalOpen}
+          onClose={closeAllModals}
+          onCreateOrder={handleCreateOrderSubmit}
+        />
+      )}
+
+      {selectedOrder && (
+        <OrderDetailModal
+          order={selectedOrder}
+          onClose={closeAllModals}
+          onStatusChange={handleStatusUpdateSubmit}
+        />
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;

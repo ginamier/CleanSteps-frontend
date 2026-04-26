@@ -1,0 +1,121 @@
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    visibility 0s,
+    opacity 0.3s ease;
+}
+
+.modal_opened {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal__container {
+  background-color: #fff;
+  padding: 32px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.modal__close-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+  z-index: 10;
+}
+
+.modal__title {
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.modal__list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.modal__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  gap: 12px;
+}
+
+.modal__id-badge {
+  background-color: #000;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+}
+
+.modal__item-description {
+  flex-grow: 1;
+  font-size: 15px;
+}
+
+.modal__item-price {
+  font-weight: 600;
+}
+
+.modal__finances {
+  background-color: #f9f9f9;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.modal__finances p {
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal__confirm-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.modal__confirm-btn:hover {
+  background-color: #333;
+}

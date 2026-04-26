@@ -1,0 +1,38 @@
+.footer {
+  width: 100%;
+  padding: 40px 0;
+  margin-top: auto;
+  background-color: rgb(47, 47, 47);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.footer__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__copyright {
+  font-family: "Lexend", sans-serif;
+  font-size: 14px;
+  color: #dfdfdf;
+  margin: 0;
+}
+
+.footer__tagline {
+  font-family: "Lexend", sans-serif;
+  font-size: 13px;
+  color: #dfdfdf;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .footer__container {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
