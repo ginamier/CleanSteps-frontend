@@ -83,7 +83,7 @@ function ModalWithForm({ onClose, isOpen, onCreateOrder }) {
       }
     }
 
-    items.forEach((item, index) => {
+    items.forEach((item) => {
       if (!item.shoeId.trim() || !item.description.trim() || !item.price) {
         newErrors.items = "Todos los campos de los zapatos son obligatorios";
       }
@@ -207,15 +207,15 @@ function ModalWithForm({ onClose, isOpen, onCreateOrder }) {
               <span>Marca, colores, material</span>
               <span>Precio</span>
             </div>
-            {items.map((item, n) => (
-              <div key={n} className="modal__table-row">
+            {items.map((item, _n) => (
+              <div key={_n} className="modal__table-row">
                 <input
                   type="text"
                   placeholder="00B"
                   className="modal__cell modal__cell--id"
                   value={item.shoeId}
                   onChange={(e) =>
-                    handleItemChange(n, "shoeId", e.target.value)
+                    handleItemChange(_n, "shoeId", e.target.value)
                   }
                   aria-label="ID del calzado"
                   required
@@ -226,7 +226,7 @@ function ModalWithForm({ onClose, isOpen, onCreateOrder }) {
                   className="modal__cell modal__cell--brand"
                   value={item.description}
                   onChange={(e) =>
-                    handleItemChange(n, "description", e.target.value)
+                    handleItemChange(_n, "description", e.target.value)
                   }
                   aria-label="Descripción del Calzado"
                   required
@@ -236,7 +236,9 @@ function ModalWithForm({ onClose, isOpen, onCreateOrder }) {
                   placeholder="$0.00"
                   className="modal__cell modal__cell--price"
                   value={item.price}
-                  onChange={(e) => handleItemChange(n, "price", e.target.value)}
+                  onChange={(e) =>
+                    handleItemChange(_n, "price", e.target.value)
+                  }
                   aria-label="Precio del Servicio"
                   required
                 />

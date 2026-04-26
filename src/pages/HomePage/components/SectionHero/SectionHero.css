@@ -43,6 +43,8 @@
   .section-hero__elements {
     min-height: 400px;
     background-position: center top;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .section-hero__cards {

@@ -9,6 +9,7 @@ export function useWeather(setApiError) {
   const [isWeatherLoading, setIsWeatherLoading] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsWeatherLoading(true);
     getWeather()
       .then((data) => {

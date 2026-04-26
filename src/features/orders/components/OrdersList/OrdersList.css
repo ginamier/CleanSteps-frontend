@@ -46,3 +46,15 @@
   box-shadow: 0 12px 40px 0 rgba(139, 3, 3, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.7);
 }
+
+@media (max-width: 750px) {
+  .orders-page {
+    padding-left: 0;
+  }
+  .orders-page__grid {
+    padding-left: 0;
+  }
+  .orders-page__back-btn {
+    margin-left: 5px;
+  }
+}

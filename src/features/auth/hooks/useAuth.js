@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import * as api from "../../../api/api";
 
@@ -10,9 +10,30 @@ export function useAuth() {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    handleTokenCheck();
+  const handleTokenCheck = useCallback(() => {
+    const jwt = localStorage.getItem("jwt");
+    if (jwt) {
+      api
+        .getCurrentUser(jwt)
+        .then((res) => {
+          if (res) {
+            setIsLoggedIn(true);
+            setCurrentUser(res);
+          }
+        })
+        .catch(() => {
+          localStorage.removeItem("jwt");
+        })
+        .finally(() => setIsTokenCheckDone(true));
+    } else {
+      setIsTokenCheckDone(true);
+    }
   }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    handleTokenCheck();
+  }, [handleTokenCheck]);
 
   const handleRegistration = (name, email, password) => {
     api
@@ -41,26 +62,6 @@ export function useAuth() {
       .catch(() => {
         setAuthError("Error al iniciar sesión");
       });
-  };
-
-  const handleTokenCheck = () => {
-    const jwt = localStorage.getItem("jwt");
-    if (jwt) {
-      api
-        .getCurrentUser(jwt)
-        .then((res) => {
-          if (res) {
-            setIsLoggedIn(true);
-            setCurrentUser(res);
-          }
-        })
-        .catch(() => {
-          localStorage.removeItem("jwt");
-        })
-        .finally(() => setIsTokenCheckDone(true));
-    } else {
-      setIsTokenCheckDone(true);
-    }
   };
 
   const handleLogout = () => {
